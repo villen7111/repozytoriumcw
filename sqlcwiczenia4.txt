@@ -1,0 +1,197 @@
+select avg(pensja) from Employee LIMIT 0, 1000
+
+select JOB_POSITION_ID, AVG(pensja) as avg_pensja, count(*) as liczba_pracownikow from Employee groub by JOB_POSITION_ID
+
+select JOB_POSITION_ID, AVG(pensja) as avg_pensja, count(*) as liczba_pracownikow from Employee group by JOB_POSITION_ID LIMIT 0, 1000
+
+select JOB_POSITION_ID, avg(year(BIRTH_DATE)) from Employee group by JOB_POSITION_ID LIMIT 0, 1000
+
+select DEPARTMENT_ID, avg(year(BIRTH_DATE)) from Employee group by DEPARTMENT_ID LIMIT 0, 1000
+
+select DEPARTMENT_ID, AVG(TIMESTAMPDIFF(YEAR, BIRTH_DATE, CURDATE())) from Employee group by DEPARTMENT_ID LIMIT 0, 1000
+
+select DEPARTMENT_ID, sum(pensja) as suma_pensji  from Employee group by DEPARTMENT_ID order desc
+
+select DEPARTMENT_ID, sum(pensja) as suma_pensji  from Employee group by DEPARTMENT_ID LIMIT 0, 1000
+
+select DEPARTMENT_ID, sum(pensja) as suma_pensji  from Employee group by DEPARTMENT_ID desc LIMIT 0, 1000
+
+select DEPARTMENT_ID, sum(pensja) as suma_pensji  from Employee group by DEPARTMENT_ID order by suma_pensji desc LIMIT 0, 1000
+
+select JOB_POSITION_ID, AVG(pensja) as srednia where srednia>3000 and COUNT(JOB_POSITION_ID)>=3 group by JOB_POSITION_ID
+
+select JOB_POSITION_ID, AVG(pensja) as srednia FROM Employee where srednia>3000 and COUNT(JOB_POSITION_ID)>=3 group by JOB_POSITION_ID LIMIT 0, 1000
+
+select JOB_POSITION_ID, AVG(pensja) as srednia FROM Employee where srednia>3000 and COUNT(JOB_POSITION_ID)>=3 group by JOB_POSITION_ID LIMIT 0, 1000
+
+select JOB_POSITION_ID, AVG(pensja) as srednia FROM Employee where avg(pensja)>3000 and COUNT(JOB_POSITION_ID)>=3 group by JOB_POSITION_ID LIMIT 0, 1000
+
+select JOB_POSITION_ID, AVG(pensja) as srednia FROM Employee where srednia>3000 and COUNT(JOB_POSITION_ID)>=3 group by JOB_POSITION_ID LIMIT 0, 1000
+
+select JOB_POSITION_ID, AVG(pensja) as srednia FROM Employee  group by JOB_POSITION_ID having srednia>3000 and COUNT(JOB_POSITION_ID)>=3 LIMIT 0, 1000
+
+select JOB_POSITION_ID, AVG(pensja) as srednia FROM Employee  group by JOB_POSITION_ID having srednia>3000 and COUNT(EMPLOYEE_NAME)>=3 LIMIT 0, 1000
+
+select DEPARTMENT_ID, distinct pensja from Employee group by DEPARTMENT_ID having EMPLOYEE_NAME>4
+
+select DEPARTMENT_ID,count(distinct pensja) from Employee group by DEPARTMENT_ID having EMPLOYEE_NAME>4 LIMIT 0, 1000
+
+select DEPARTMENT_ID,count(distinct pensja) from Employee group by DEPARTMENT_ID having count(EMPLOYEE_NAME)>4 LIMIT 0, 1000
+
+select DEPARTMENT_ID,count(distinct pensja) from Employee group by DEPARTMENT_ID having count(*)>4 LIMIT 0, 1000
+
+select DEPARTMENT_ID,count(distinct pensja) from Employee group by DEPARTMENT_ID having count(*)>4 LIMIT 0, 1000
+
+select DEPARTMENT_ID,count(distinct pensja) from Employee group by DEPARTMENT_ID having count(EMPLOYEE_NAME)>4 LIMIT 0, 1000
+
+select DEPARTMENT_ID,count(distinct pensja) from Employee group by DEPARTMENT_ID having count(EMPLOYEE_NAME)>2 LIMIT 0, 1000
+
+select DEPARTMENT_ID,count(distinct pensja) from Employee group by DEPARTMENT_ID having count(EMPLOYEE_NAME)>4 LIMIT 0, 1000
+
+select DEPARTMENT_ID,count(distinct pensja) as liczba_pensji from Employee group by DEPARTMENT_ID having count(EMPLOYEE_NAME)>4 order by liczba_pensji LIMIT 0, 1000
+
+create table DEPARTMENT as select DEPARTMENT.company2025
+
+create table DEPARTMENT as select DEPARTMENT.company2025
+
+create table DEPARTMENT as select company_2025.DEPARTMENT
+
+create table DEPARTMENT as select DEPARTMENT.company_2025
+
+create table DEPARTMENT as select  DEPARTMENT.company_2025
+
+create table DEPARTMENT as select DEPARTMENT.company_2025
+
+create table DEPARTMENT as select company_2025.DEPARTMENT
+
+create table DEPARTMENT as select * from company_2025.DEPARTMENT
+
+create table JOB_POSITION as select * from company_2025.JOB_POSITION
+
+SELECT d.DEPARTMENT_NAME AS nazwa_departamentu,        COUNT(e.EMPLOYEE_NAME) AS liczba_pracownikow FROM DEPARTMENT d JOIN Employees e         ON d.DEPARTMENT_ID = e.DEPARTMENT_ID GROUP BY d.DEPARTMENT_ID ORDER BY d.DEPARTMENT_NAME LIMIT 0, 1000
+
+SELECT d.DEPARTMENT_NAME AS nazwa_departamentu,        COUNT(e.EMPLOYEE_NAME) AS liczba_pracownikow FROM DEPARTMENT d JOIN Employee e         ON d.DEPARTMENT_ID = e.DEPARTMENT_ID GROUP BY d.DEPARTMENT_ID ORDER BY d.DEPARTMENT_NAME LIMIT 0, 1000
+
+SELECT d.DEPARTMENT_NAME AS nazwa_departamentu,        COUNT(e.EMPLOYEE_NAME) AS liczba_pracownikow FROM DEPARTMENT d JOIN Employee e         ON d.DEPARTMENT_ID = e.DEPARTMENT_ID GROUP BY nazwa_departamentu LIMIT 0, 1000
+
+SELECT d.DEPARTMENT_NAME AS nazwa_departamentu,        COUNT(e.EMPLOYEE_NAME) AS liczba_pracownikow FROM DEPARTMENT d JOIN Employee e         ON d.DEPARTMENT_ID = e.DEPARTMENT_ID GROUP BY nazwa_departamentu LIMIT 0, 1000
+
+select d.DEPARTMENT_NAME as nazwa_departamentu,   concat(e.FIRST_NAME,' ',e.LAST_NAME) as imie_nazwisko from DEPARTMENT d join Employee e on d.DEPARTMENT_ID=e.DEPARTMENT_ID group by nazwa_departamentu LIMIT 0, 1000
+
+SELECT d.DEPARTMENT_NAME AS nazwa_departamentu,        COUNT(e.EMPLOYEE_NAME) AS liczba_pracownikow FROM DEPARTMENT d JOIN Employee e         ON d.DEPARTMENT_ID = e.DEPARTMENT_ID GROUP BY nazwa_departamentu LIMIT 0, 1000
+
+select d.DEPARTMENT_NAME as nazwa_departamentu,   concat(e.FIRST_NAME, ' ', e.LAST_NAME) as imie_nazwisko from DEPARTMENT d join Employee e on d.DEPARTMENT_ID=e.DEPARTMENT_ID group by nazwa_departamentu LIMIT 0, 1000
+
+SELECT d.DEPARTMENT_NAME AS nazwa_departamentu,        COUNT(e.EMPLOYEE_NAME) AS liczba_pracownikow FROM DEPARTMENT d JOIN Employee e         ON d.DEPARTMENT_ID = e.DEPARTMENT_ID GROUP BY nazwa_departamentu LIMIT 0, 1000
+
+select d.DEPARTMENT_NAME as nazwa_departamentu,   concat(e.FIRST_NAME, ' ', e.LAST_NAME) as imie_nazwisko from DEPARTMENT as d join Employee as e on d.DEPARTMENT_ID=e.DEPARTMENT_ID group by nazwa_departamentu LIMIT 0, 1000
+
+SELECT d.DEPARTMENT_NAME AS nazwa_departamentu,        COUNT(e.EMPLOYEE_NAME) AS liczba_pracownikow FROM DEPARTMENT d JOIN Employee e         ON d.DEPARTMENT_ID = e.DEPARTMENT_ID GROUP BY nazwa_departamentu LIMIT 0, 1000
+
+select d.DEPARTMENT_NAME as nazwa_departamentu,   concat(e.FIRST_NAME, ' ', e.LAST_NAME) as imie_nazwisko from DEPARTMENT as d join Employee as e on d.DEPARTMENT_ID=e.DEPARTMENT_ID group by nazwa_departamentu LIMIT 0, 1000
+
+select d.DEPARTMENT_NAME as nazwa_departamentu,   concat(e.FIRST_NAME, ' ', e.LAST_NAME) as imie_nazwisko from DEPARTMENT as d join Employee as e on d.DEPARTMENT_ID=e.DEPARTMENT_ID group by nazwa_departamentu LIMIT 0, 1000
+
+select d.DEPARTMENT_NAME as nazwa_departamentu,   concat(e.FIRST_NAME, ' ', e.LAST_NAME) as imie_nazwisko from DEPARTMENT as d join Employee as e on d.DEPARTMENT_ID=e.DEPARTMENT_ID group by nazwa_departamentu LIMIT 0, 1000
+
+select d.DEPARTMENT_NAME as nazwa_departamentu,   group_concat(concat(e.FIRST_NAME, ' ', e.LAST_NAME)) as imie_nazwisko from DEPARTMENT as d join Employee as e on d.DEPARTMENT_ID=e.DEPARTMENT_ID group by nazwa_departamentu LIMIT 0, 1000
+
+select e.LAST_NAME, e.DATE_OF_EMPLOYMENT, j.POSITION_NAME AS nazwa_pozycji from Employee e join JOB_POSITION j on e.JOB_POSITION_ID=j.JOB_POSITION_ID  group by nazwa_pozycji having e.DATE_OF_EMPLOYMENT between '1990-01-01' and '1999-12-31' LIMIT 0, 1000
+
+select e.LAST_NAME, e.DATE_OF_EMPLOYMENT, j.POSITION_NAME AS nazwa_pozycji from Employee e join JOB_POSITION j on e.JOB_POSITION_ID=j.JOB_POSITION_ID  having e.DATE_OF_EMPLOYMENT between '1990-01-01' and '1999-12-31' LIMIT 0, 1000
+
+select e.LAST_NAME, e.DATE_OF_EMPLOYMENT, j.POSITION_NAME AS nazwa_pozycji from Employee e join JOB_POSITION j on e.JOB_POSITION_ID=j.JOB_POSITION_ID  where e.DATE_OF_EMPLOYMENT between '1990-01-01' and '1999-12-31' LIMIT 0, 1000
+
+select e.LAST_NAME, e.DATE_OF_EMPLOYMENT, j.POSITION_NAME AS nazwa_pozycji from Employee e natural join JOB_POSITION j on e.JOB_POSITION_ID=j.JOB_POSITION_ID  where e.DATE_OF_EMPLOYMENT between '1990-01-01' and '1999-12-31'
+
+select e.LAST_NAME, e.DATE_OF_EMPLOYMENT, j.POSITION_NAME AS nazwa_pozycji from Employee e join JOB_POSITION j on e.JOB_POSITION_ID=j.JOB_POSITION_ID  where YEAR(e.DATE_OF_EMPLOYMENT) between 1990 and 1999 LIMIT 0, 1000
+
+select * from Employee LIMIT 0, 1000
+
+select e.LAST_NAME, e.DATE_OF_EMPLOYMENT, j.POSITION_NAME AS nazwa_pozycji from Employee e join JOB_POSITION j on e.JOB_POSITION_ID=j.JOB_POSITION_ID  where e.DATE_OF_EMPLOYMENT between '1990-01-01' and '1999-12-31' LIMIT 0, 1000
+
+select e.LAST_NAME, e.DATE_OF_EMPLOYMENT, j.POSITION_NAME AS nazwa_pozycji from Employee e natural join JOB_POSITION j   where e.DATE_OF_EMPLOYMENT between '1990-01-01' and '1999-12-31' LIMIT 0, 1000
+
+select e.LAST_NAME, e.DATE_OF_EMPLOYMENT, j.POSITION_NAME AS nazwa_pozycji from Employee e natural join JOB_POSITION j   having e.DATE_OF_EMPLOYMENT between '1990-01-01' and '1999-12-31' LIMIT 0, 1000
+
+select e.LAST_NAME, e.DATE_OF_EMPLOYMENT, j.POSITION_NAME AS nazwa_pozycji from Employee e natural join JOB_POSITION j   where e.DATE_OF_EMPLOYMENT between '1990-01-01' and '1999-12-31' LIMIT 0, 1000
+
+select e.LAST_NAME, e.DATE_OF_EMPLOYMENT, j.POSITION_NAME AS nazwa_pozycji from Employee as e  join JOB_POSITION as j  on e.JOB_POSITION_ID=j.JOB_POSITION_ID where e.DATE_OF_EMPLOYMENT between '1990-01-01' and '1999-12-31' LIMIT 0, 1000
+
+select e.LAST_NAME, e.BIRTH_DATE, j.POSITION_NAME AS nazwa_pozycji from Employee as e  join JOB_POSITION as j  on e.JOB_POSITION_ID=j.JOB_POSITION_ID where e.BIRTH_DATE between '1990-01-01' and '1999-12-31' LIMIT 0, 1000
+
+select concat(e.FIRST_NAME,' ',e.LAST_NAME), j.POSITION_NAME from Employee as e join JOB_POSITION as j on e.JOB_POSITION_ID=j.JOB_POSITION_ID order by e.BIRTH_DATE asc limit 5
+
+select concat(e.FIRST_NAME,' ',e.LAST_NAME), j.POSITION_NAME from Employee as e join JOB_POSITION as j on e.JOB_POSITION_ID=j.JOB_POSITION_ID where j.POSITION_NAME='Magazynier' order by e.BIRTH_DATE asc limit 5
+
+select e.SHORT_NAME, f.SHORT_NAME from Client as e  join Client as f on e.CLIENT_ID=f.CLIENT_ID+5 LIMIT 0, 1000
+
+select j.POSITION_NAME as nazwa_stanowiska, avg(e.pensja) from Employee as e join JOB_POSITION as j on e.JOB_POSITION_ID=j.JOB_POSITION_ID group by nazwa_stanowiska LIMIT 0, 1000
+
+select j.POSITION_NAME as nazwa_stanowiska, avg(e.pensja) as avg_pensja from Employee as e join JOB_POSITION as j on e.JOB_POSITION_ID=j.JOB_POSITION_ID group by nazwa_stanowiska having e.EMPLOYEE_NAME>3 LIMIT 0, 1000
+
+select j.POSITION_NAME as nazwa_stanowiska, avg(e.pensja) as avg_pensja from Employee as e join JOB_POSITION as j on e.JOB_POSITION_ID=j.JOB_POSITION_ID group by nazwa_stanowiska having count(e.EMPLOYEE_NAME)>3 LIMIT 0, 1000
+
+select j.POSITION_NAME as nazwa_stanowiska, avg(e.pensja) as avg_pensja from Employee as e join JOB_POSITION as j on e.JOB_POSITION_ID=j.JOB_POSITION_ID group by nazwa_stanowiska having count(e.EMPLOYEE_NAME)>3 and j.POSITION_NAME not in('IT','HR') LIMIT 0, 1000
+
+select j.POSITION_NAME as nazwa_stanowiska, avg(e.pensja) as avg_pensja from Employee as e join JOB_POSITION as j on e.JOB_POSITION_ID=j.JOB_POSITION_ID group by nazwa_stanowiska having count(e.EMPLOYEE_NAME)>3 and j.POSITION_NAME not in('IT','HR','Magazynier') LIMIT 0, 1000
+
+select j.POSITION_NAME, e.FIRST_NAME, e.LAST_NAME from Employee as e join JOB_POSITION ON e.JOB_POSITION_ID=j.JOB_POSTION_ID GROUP BY POSITION_NAME LIMIT 0, 1000
+
+select j.POSITION_NAME, e.FIRST_NAME, e.LAST_NAME from Employee as e join JOB_POSITION ON e.JOB_POSITION_ID=j.JOB_POSTION_ID GROUP BY J.POSITION_NAME LIMIT 0, 1000
+
+select j.POSITION_NAME as nazwa_pozycji, e.FIRST_NAME, e.LAST_NAME from Employee as e join JOB_POSITION ON e.JOB_POSITION_ID=j.JOB_POSTION_ID GROUP BY nazwa_pozycji LIMIT 0, 1000
+
+select j.POSITION_NAME as nazwa_pozycji, e.FIRST_NAME, e.LAST_NAME from Employee as e join JOB_POSITION j ON e.JOB_POSITION_ID=j.JOB_POSTION_ID GROUP BY nazwa_pozycji LIMIT 0, 1000
+
+select j.POSITION_NAME as nazwa_pozycji, e.FIRST_NAME, e.LAST_NAME from Employee as e join JOB_POSITION j ON e.JOB_POSITION_ID=j.JOB_POSTION_ID GROUP BY nazwa_pozycji LIMIT 0, 1000
+
+select  e.FIRST_NAME, e.LAST_NAME, j.POSITION_NAME as nazwa_pozycji from Employee as e join JOB_POSITION j ON e.JOB_POSITION_ID=j.JOB_POSTION_ID GROUP BY nazwa_pozycji LIMIT 0, 1000
+
+select  e.FIRST_NAME, e.LAST_NAME, j.POSITION_NAME as nazwa_pozycji from Employee as e join JOB_POSITION j ON e.JOB_POSITION_ID=j.JOB_POSITION_ID GROUP BY nazwa_pozycji LIMIT 0, 1000
+
+select  e.FIRST_NAME, e.LAST_NAME, j.POSITION_NAME as nazwa_pozycji from Employee as e join JOB_POSITION j ON e.JOB_POSITION_ID=j.JOB_POSITION_ID GROUP BY J.JOB_POSITION_ID LIMIT 0, 1000
+
+select e.FIRST_NAME, e.LAST_NAME, j.POSITION_NAME as nazwa_pozycji from Employee as e join JOB_POSITION j ON e.JOB_POSITION_ID=j.JOB_POSITION_ID GROUP BY J.JOB_POSITION_ID LIMIT 0, 1000
+
+select e.FIRST_NAME, e.LAST_NAME, j.POSITION_NAME as nazwa_pozycji from Employee as e join JOB_POSITION j ON e.JOB_POSITION_ID=j.JOB_POSITION_ID LIMIT 0, 1000
+
+SELECT MAX(e.BIRTH_DATE),min(e.BIRTH_DAY), j.POSITION_NAME from Employee as e join JOB_POSITION as j on e.JOB_POSITION_ID=j.JOB_POSITION_ID LIMIT 0, 1000
+
+SELECT MAX(e.BIRTH_DATE),min(e.BIRTH_DATE), j.POSITION_NAME from Employee as e join JOB_POSITION as j on e.JOB_POSITION_ID=j.JOB_POSITION_ID LIMIT 0, 1000
+
+SELECT MAX(e.BIRTH_DATE),min(e.BIRTH_DATE), j.POSITION_NAME from Employee as e join JOB_POSITION as j on e.JOB_POSITION_ID=j.JOB_POSITION_ID group by j.POSITION_NAME LIMIT 0, 1000
+
+select e.FIRST_NAME, e.LAST_NAME, j.POSITION_NAME as nazwa_pozycji from Employee as e join JOB_POSITION j ON e.JOB_POSITION_ID=j.JOB_POSITION_ID LIMIT 0, 1000
+
+select e.FIRST_NAME, e.LAST_NAME, MAX(e.BIRTH_DATE),min(e.BIRTH_DATE), j.POSITION_NAME as nazwa_pozycji from Employee as e join JOB_POSITION j ON e.JOB_POSITION_ID=j.JOB_POSITION_ID group by j.POSITION_NAME LIMIT 0, 1000
+
+select e.FIRST_NAME, e.LAST_NAME, MAX(e.BIRTH_DATE),min(e.BIRTH_DATE), j.POSITION_NAME as nazwa_pozycji from Employee as e join JOB_POSITION j ON e.JOB_POSITION_ID=j.JOB_POSITION_ID group by nazwa_pozycji LIMIT 0, 1000
+
+select e.FIRST_NAME, e.LAST_NAME, MAX(e.BIRTH_DATE),min(e.BIRTH_DATE), j.POSITION_NAME as nazwa_pozycji from Employee as e join JOB_POSITION j ON e.JOB_POSITION_ID=j.JOB_POSITION_ID group by nazwa_pozycji LIMIT 0, 1000
+
+select e.FIRST_NAME, e.LAST_NAME, MAX(e.BIRTH_DATE),min(e.BIRTH_DATE), j.POSITION_NAME as nazwa_pozycji from Employee as e join JOB_POSITION as  j ON e.JOB_POSITION_ID=j.JOB_POSITION_ID group by nazwa_pozycji LIMIT 0, 1000
+
+select e.FIRST_NAME, e.LAST_NAME, MAX(e.BIRTH_DATE),min(e.BIRTH_DATE), j.POSITION_NAME as nazwa_pozycji from Employee as e join JOB_POSITION as j ON e.JOB_POSITION_ID=j.JOB_POSITION_ID group by nazwa_pozycji LIMIT 0, 1000
+
+SELECT MAX(e.BIRTH_DATE),min(e.BIRTH_DATE), j.POSITION_NAME from Employee as e join JOB_POSITION as j on e.JOB_POSITION_ID=j.JOB_POSITION_ID group by j.POSITION_NAME LIMIT 0, 1000
+
+SELECT MAX(e.BIRTH_DATE),min(e.BIRTH_DATE), j.POSITION_NAME, e.FIRST_NAME from Employee as e join JOB_POSITION as j on e.JOB_POSITION_ID=j.JOB_POSITION_ID group by j.POSITION_NAME LIMIT 0, 1000
+
+SELECT MAX(e.BIRTH_DATE),min(e.BIRTH_DATE), j.POSITION_NAME from Employee as e join JOB_POSITION as j on e.JOB_POSITION_ID=j.JOB_POSITION_ID LIMIT 0, 1000
+
+SELECT MAX(e.BIRTH_DATE),min(e.BIRTH_DATE), j.POSITION_NAME,e.FIRST_NAME, e.LAST_NAME from Employee as e join JOB_POSITION as j on e.JOB_POSITION_ID=j.JOB_POSITION_ID LIMIT 0, 1000
+
+SELECT MAX(e.BIRTH_DATE),min(e.BIRTH_DATE), j.POSITION_NAME, e.FIRST_NAME, e.LAST_NAME from Employee as e join JOB_POSITION as j on e.JOB_POSITION_ID=j.JOB_POSITION_ID LIMIT 0, 1000
+
+SELECT MAX(e.BIRTH_DATE),min(e.BIRTH_DATE), j.POSITION_NAME, e.FIRST_NAME, e.LAST_NAME from Employee as e join JOB_POSITION as j on e.JOB_POSITION_ID=j.JOB_POSITION_ID LIMIT 0, 1000
+
+SELECT MAX(e.BIRTH_DATE),min(e.BIRTH_DATE), j.POSITION_NAME, e.FIRST_NAME, e.LAST_NAME from Employee as e join JOB_POSITION as j on e.JOB_POSITION_ID=j.JOB_POSITION_ID group by j.POSITION_NAME LIMIT 0, 1000
+
+SELECT MAX(e.BIRTH_DATE),min(e.BIRTH_DATE), j.POSITION_NAME, concat(e.FIRST_NAME,' ',e.LAST_NAME) from Employee as e join JOB_POSITION as j on e.JOB_POSITION_ID=j.JOB_POSITION_ID group by j.POSITION_NAME LIMIT 0, 1000
+
+SELECT MAX(e.BIRTH_DATE),min(e.BIRTH_DATE), j.POSITION_NAME, concat(e.FIRST_NAME,' ',e.LAST_NAME) as nazwa from Employee as e join JOB_POSITION as j on e.JOB_POSITION_ID=j.JOB_POSITION_ID group by j.POSITION_NAME group by nazwa
+
+SELECT MAX(e.BIRTH_DATE),min(e.BIRTH_DATE), j.POSITION_NAME, concat(e.FIRST_NAME,' ',e.LAST_NAME) as nazwa from Employee as e join JOB_POSITION as j on e.JOB_POSITION_ID=j.JOB_POSITION_ID group by j.POSITION_NAME LIMIT 0, 1000
+
+SELECT MAX(e.BIRTH_DATE),min(e.BIRTH_DATE), j.POSITION_NAME, concat(e.FIRST_NAME,' ',e.LAST_NAME) as nazwa from Employee as e join JOB_POSITION as j on e.JOB_POSITION_ID=j.JOB_POSITION_ID group by j.POSITION_NAME,nazwa LIMIT 0, 1000
