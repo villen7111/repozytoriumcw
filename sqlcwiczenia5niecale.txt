@@ -1,0 +1,328 @@
+select * from Client c left join `ORDER` o on c.CLIENT_ID=o.CLIIENT_ID LIMIT 0, 1000
+
+select * from Client c left join `ORDER` o on c.CLIENT_ID=o.CLIENT_ID LIMIT 0, 1000
+
+select * from Client c left join `ORDER` o on c.CLIENT_ID=o.CLIENT_ID where o.client_id is null LIMIT 0, 1000
+
+select * from Client LIMIT 0, 1000
+
+select * from Client c left join `ORDER` o on c.CLIENT_ID=o.CLIENT_ID where o.client_id is null LIMIT 0, 1000
+
+select * from Client c left join `ORDER` o on c.CLIENT_ID=o.CLIENT_ID where o.client_id is null LIMIT 0, 1000
+
+select * from Client c left join `ORDER` o on c.CLIENT_ID=o.CLIENT_ID LIMIT 0, 1000
+
+select * from Client c left join `ORDER` o on c.CLIENT_ID=o.CLIENT_ID  select * from Client c where o.CLIENT_ID not in (select * from `ORDER` as o)
+
+select * from Client c where o.CLIENT_ID in (select o.CLIENT_ID from `ORDER` o) LIMIT 0, 1000
+
+select * from Client c left join `ORDER` o on c.CLIENT_ID=o.CLIENT_ID where o.client_id is null LIMIT 0, 1000
+
+select * from Client c left join `ORDER` o on c.CLIENT_ID=o.CLIENT_ID LIMIT 0, 1000
+
+select * from Client c where o.CLIENT_ID not in (select * from `ORDER` o) LIMIT 0, 1000
+
+select * from Client c left join `ORDER` o on c.CLIENT_ID=o.CLIENT_ID where o.client_id is null LIMIT 0, 1000
+
+select * from Client c left join `ORDER` o on c.CLIENT_ID=o.CLIENT_ID LIMIT 0, 1000
+
+select * from Client c where c.CLIENT_ID not in (select * from `ORDER` o) LIMIT 0, 1000
+
+select * from Client c left join `ORDER` o on c.CLIENT_ID=o.CLIENT_ID where o.client_id is null LIMIT 0, 1000
+
+select * from Client c left join `ORDER` o on c.CLIENT_ID=o.CLIENT_ID LIMIT 0, 1000
+
+select * from Client c where o.CLIENT_ID in (select * from `ORDER` o) LIMIT 0, 1000
+
+select * from Client c left join `ORDER` o on c.CLIENT_ID=o.CLIENT_ID where o.client_id is null LIMIT 0, 1000
+
+select * from Client c left join `ORDER` o on c.CLIENT_ID=o.CLIENT_ID LIMIT 0, 1000
+
+select * from Client c where o.CLIENT_ID not in (select * from `ORDER` o) LIMIT 0, 1000
+
+SELECT * FROM Client WHERE NOT IN (     SELECT CLIENT_ID     FROM `ORDER`      WHERE CLIENT_ID IS NOT NULL )
+
+select * from INVENTORY i right join UNIT_OF_MEASUREMENT u on i.UNIT_ID=u.UNIT_ID LIMIT 0, 1000
+
+select * from INVENTORY i right join UNIT_OF_MEASUREMENT u on i.UNIT_ID=u.UNIT_ID where i.UNIT_ID is null LIMIT 0, 1000
+
+select u.UNIT_ID,u.UNIT_NAME from INVENTORY i right join UNIT_OF_MEASUREMENT u on i.UNIT_ID=u.UNIT_ID where i.UNIT_ID is null LIMIT 0, 1000
+
+select pr.PRODUCT_NAME,avg(pr.PURCHASE_PRICE), avg(o.SELL_PRICE) from PRODUCT pr join ORDER_POSITION o on pr.PRODUCT_ID=o.PRODUCT_ID LIMIT 0, 1000
+
+select pr.PRODUCT_NAME,avg(pr.PURCHASE_PRICE), avg(o.SELL_PRICE) from PRODUCT pr join ORDER_POSITION o on pr.PRODUCT_ID=o.PRODUCT_ID group by pr.PRODUCT_NAME LIMIT 0, 1000
+
+select pr.PRODUCT_NAME,avg(pr.PURCHASE_PRICE), avg(o.SELL_PRICE) from PRODUCT pr join ORDER_POSITION o on pr.PRODUCT_ID=o.PRODUCT_ID group by pr.PRODUCT LIMIT 0, 1000
+
+select pr.PRODUCT_NAME,avg(pr.PURCHASE_PRICE), avg(o.SELL_PRICE) from PRODUCT pr join ORDER_POSITION o on pr.PRODUCT_ID=o.PRODUCT_ID group by pr.PRODUCT LIMIT 0, 1000
+
+select pr.PRODUCT_NAME,avg(pr.PURCHASE_PRICE), avg(o.SELL_PRICE) from PRODUCT pr join ORDER_POSITION o on pr.PRODUCT_ID=o.PRODUCT_ID group by pr.PRODUCT_NAME LIMIT 0, 1000
+
+select pr.PRODUCT_NAME,avg(pr.PURCHASE_PRICE) as cena_kupna, avg(o.SELL_PRICE) as cena_sprzedazy, cena_kupna-cena_sprzedazy as roznica, from PRODUCT pr join ORDER_POSITION o on pr.PRODUCT_ID=o.PRODUCT_ID group by pr.PRODUCT_NAME
+
+select pr.PRODUCT_NAME,avg(pr.PURCHASE_PRICE) as cena_kupna, avg(o.SELL_PRICE) as cena_sprzedazy, (cena_kupna-cena_sprzedazy) as roznica from PRODUCT pr join ORDER_POSITION o on pr.PRODUCT_ID=o.PRODUCT_ID group by pr.PRODUCT_NAME LIMIT 0, 1000
+
+select pr.PRODUCT_NAME,avg(pr.PURCHASE_PRICE) as cena_kupna, avg(o.SELL_PRICE) as cena_sprzedazy, cena_kupna-cena_sprzedazy as roznica from PRODUCT pr join ORDER_POSITION o on pr.PRODUCT_ID=o.PRODUCT_ID group by pr.PRODUCT_NAME LIMIT 0, 1000
+
+select pr.PRODUCT_NAME,avg(o.SELL_PRICE)-avg(pr.PURCHASE_PRICE) as roznica from PRODUCT pr join ORDER_POSITION o on pr.PRODUCT_ID=o.PRODUCT_ID group by pr.PRODUCT_NAME LIMIT 0, 1000
+
+select distinct d.DEPARTMENT_NAME from DEPARTMENT d join EMPLOYEE e on d.DEPARTMENT_ID=e.DEPARTMENT_ID join `ORDER` o on e.EMPLOYEE_NAME=o.EMPLOYEE_ID LIMIT 0, 1000
+
+select * from `ORDER` LIMIT 0, 1000
+
+select distinct d.DEPARTMENT_NAME from DEPARTMENT d join EMPLOYEE e on d.DEPARTMENT_ID=e.DEPARTMENT_ID join `ORDER` o on e.EMPLOYEE_NAME=o.EMPLOYEE_ID LIMIT 0, 1000
+
+select d.DEPARTMENT_NAME, sum(op.SELL_PRICE) from DEPARTMENT d  join EMPLOYEE e on d.DEPARTMENT_ID=e.DEPARTMENT_ID  join `ORDER` o on e.EMPLOYEE_NAME=o.EMPLOYEE_ID  join ORDER_POSITION op on o.ORDER_id=op.ORDER_ID  group by DEPARTMENT_ID LIMIT 0, 1000
+
+select distinct d.DEPARTMENT_NAME from DEPARTMENT d join EMPLOYEE e on d.DEPARTMENT_ID=e.DEPARTMENT_ID join `ORDER` o on e.EMPLOYEE_NAME=o.EMPLOYEE_ID LIMIT 0, 1000
+
+select d.DEPARTMENT_NAME, sum(op.SELL_PRICE) as przychod from DEPARTMENT d  join EMPLOYEE e on d.DEPARTMENT_ID=e.DEPARTMENT_ID  join `ORDER` o on e.EMPLOYEE_NAME=o.EMPLOYEE_ID  join ORDER_POSITION op on o.ORDER_id=op.ORDER_ID  group by DEPARTMENT_ID LIMIT 0, 1000
+
+select d.DEPARTMENT_NAME, sum(op.SELL_PRICE) as przychod from DEPARTMENT d  join EMPLOYEE e on d.DEPARTMENT_ID=e.DEPARTMENT_ID  join `ORDER` o on e.EMPLOYEE_NAME=o.EMPLOYEE_ID  join ORDER_POSITION op on o.ORDER_id=op.ORDER_ID  group by DEPARTMENT_ID LIMIT 0, 1000
+
+select distinct d.DEPARTMENT_NAME from DEPARTMENT d join EMPLOYEE e on d.DEPARTMENT_ID=e.DEPARTMENT_ID join `ORDER` o on e.EMPLOYEE_NAME=o.EMPLOYEE_ID LIMIT 0, 1000
+
+select d.DEPARTMENT_NAME, sum(op.SELL_PRICE) as przychod from DEPARTMENT d  join EMPLOYEE e on d.DEPARTMENT_ID=e.DEPARTMENT_ID  join `ORDER` o on e.EMPLOYEE_NAME=o.EMPLOYEE_ID  join ORDER_POSITION op on o.ORDER_id=op.ORDER_ID  group by d.DEPARTMENT_ID LIMIT 0, 1000
+
+select distinct d.DEPARTMENT_NAME from DEPARTMENT d join EMPLOYEE e on d.DEPARTMENT_ID=e.DEPARTMENT_ID join `ORDER` o on e.EMPLOYEE_NAME=o.EMPLOYEE_ID LIMIT 0, 1000
+
+select d.DEPARTMENT_NAME, st.STATUS_NAME, sum(op.SELL_PRICE) as przychod from DEPARTMENT d  join EMPLOYEE e on d.DEPARTMENT_ID=e.DEPARTMENT_ID  join `ORDER` o on e.EMPLOYEE_NAME=o.EMPLOYEE_ID  join ORDER_POSITION op on o.ORDER_id=op.ORDER_ID  join ORDER_STATUS st on o.ORDER_STATUS=st.STATUS_ID LIMIT 0, 1000
+
+select distinct d.DEPARTMENT_NAME from DEPARTMENT d join EMPLOYEE e on d.DEPARTMENT_ID=e.DEPARTMENT_ID join `ORDER` o on e.EMPLOYEE_NAME=o.EMPLOYEE_ID LIMIT 0, 1000
+
+select d.DEPARTMENT_NAME, sum(op.SELL_PRICE) as przychod from DEPARTMENT d  join EMPLOYEE e on d.DEPARTMENT_ID=e.DEPARTMENT_ID  join `ORDER` o on e.EMPLOYEE_NAME=o.EMPLOYEE_ID  join ORDER_POSITION op on o.ORDER_id=op.ORDER_ID  join ORDER_STATUS st on o.ORDER_STATUS=st.STATUS_ID LIMIT 0, 1000
+
+select distinct d.DEPARTMENT_NAME from DEPARTMENT d join EMPLOYEE e on d.DEPARTMENT_ID=e.DEPARTMENT_ID join `ORDER` o on e.EMPLOYEE_NAME=o.EMPLOYEE_ID LIMIT 0, 1000
+
+select d.DEPARTMENT_NAME, sum(op.SELL_PRICE) as przychod from DEPARTMENT d  join EMPLOYEE e on d.DEPARTMENT_ID=e.DEPARTMENT_ID  join `ORDER` o on e.EMPLOYEE_NAME=o.EMPLOYEE_ID  join ORDER_POSITION op on o.ORDER_id=op.ORDER_ID  join ORDER_STATUS st on o.ORDER_STATUS=st.STATUS_ID LIMIT 0, 1000
+
+select distinct d.DEPARTMENT_NAME from DEPARTMENT d join EMPLOYEE e on d.DEPARTMENT_ID=e.DEPARTMENT_ID join `ORDER` o on e.EMPLOYEE_NAME=o.EMPLOYEE_ID LIMIT 0, 1000
+
+select d.DEPARTMENT_NAME, sum(op.SELL_PRICE) as przychod from DEPARTMENT d  join EMPLOYEE e on d.DEPARTMENT_ID=e.DEPARTMENT_ID  join `ORDER` o on e.EMPLOYEE_NAME=o.EMPLOYEE_ID  join ORDER_POSITION op on o.ORDER_id=op.ORDER_ID  join ORDER_STATUS st on o.ORDER_STATUS=st.STATUS_ID  group by d.DEPARTMENT_ID LIMIT 0, 1000
+
+select distinct d.DEPARTMENT_NAME from DEPARTMENT d join EMPLOYEE e on d.DEPARTMENT_ID=e.DEPARTMENT_ID join `ORDER` o on e.EMPLOYEE_NAME=o.EMPLOYEE_ID LIMIT 0, 1000
+
+select d.DEPARTMENT_NAME, st.STATUS_NAME, sum(op.SELL_PRICE) as przychod from DEPARTMENT d  join EMPLOYEE e on d.DEPARTMENT_ID=e.DEPARTMENT_ID  join `ORDER` o on e.EMPLOYEE_NAME=o.EMPLOYEE_ID  join ORDER_POSITION op on o.ORDER_id=op.ORDER_ID  join ORDER_STATUS st on o.ORDER_STATUS=st.STATUS_ID  group by d.DEPARTMENT_ID LIMIT 0, 1000
+
+select distinct d.DEPARTMENT_NAME from DEPARTMENT d join EMPLOYEE e on d.DEPARTMENT_ID=e.DEPARTMENT_ID join `ORDER` o on e.EMPLOYEE_NAME=o.EMPLOYEE_ID LIMIT 0, 1000
+
+select d.DEPARTMENT_NAME, st.STATUS_NAME, sum(op.SELL_PRICE) as przychod from DEPARTMENT d  join EMPLOYEE e on d.DEPARTMENT_ID=e.DEPARTMENT_ID  join `ORDER` o on e.EMPLOYEE_NAME=o.EMPLOYEE_ID  join ORDER_POSITION op on o.ORDER_id=op.ORDER_ID  join ORDER_STATUS st on o.ORDER_STATUS=st.STATUS_ID  group by d.DEPARTMENT_ID,st.STATUS_NAME LIMIT 0, 1000
+
+select concat(PRODUCT_NAME,' ',`DESCRIPTION`) from PRODUCT LIMIT 0, 1000
+
+select concat(PRODUCT_NAME,' ',`DESCRIPTION`) as nazwa_OPIS from PRODUCT LIMIT 0, 1000
+
+select concat(PRODUCT_NAME,' (',`DESCRIPTION`,')') as nazwa_OPIS from PRODUCT LIMIT 0, 1000
+
+select concat_ws(',',*) from PRODUCT
+
+select concat_ws(',',*) from PRODUCT
+
+select concat(PRODUCT_NAME,' (',`DESCRIPTION`,')') as nazwa_OPIS from PRODUCT LIMIT 0, 1000
+
+select concat_ws(',',PRODUCT_ID,CATEGORY_ID,PRODUCT_NAME,PURCHASE_PRICE,`DESCRIPTION`) from PRODUCT LIMIT 0, 1000
+
+select d.DEPARTMENT_NAME, group_concat(e.EMPLOYEE_NAME) group by d.DEPARTMENT_NAME
+
+select d.DEPARTMENT_NAME, group_concat(e.EMPLOYEE_NAME) from DEPARTMENT d join EMPLOYEE e on d.DEPARTMENT_ID=e.DEPARTMENT_ID group by d.DEPARTMENT_NAME LIMIT 0, 1000
+
+select d.DEPARTMENT_NAME, group_concat(concat(e.FIRST_NAME,' ',e.LAST_NAME)) from DEPARTMENT d join EMPLOYEE e on d.DEPARTMENT_ID=e.DEPARTMENT_ID group by d.DEPARTMENT_NAME LIMIT 0, 1000
+
+select c.CATEGORY_NAME, group_concat(p.PRODUCT_NAME) from PRODUCT p join CATEGORY c on p.CATEGORY_ID=c.CATEGORY_ID  left join ORDER_POSITION o  on p.PRODUCT_ID=o.PRODUCT_ID group by c.CATEGORY_NAME LIMIT 0, 1000
+
+select c.CATEGORY_NAME, group_concat(distinct p.PRODUCT_NAME) from PRODUCT p join CATEGORY c on p.CATEGORY_ID=c.CATEGORY_ID  left join ORDER_POSITION o  on p.PRODUCT_ID=o.PRODUCT_ID group by c.CATEGORY_NAME LIMIT 0, 1000
+
+select c.CATEGORY_NAME, group_concat(distinct p.PRODUCT_NAME) from PRODUCT p join CATEGORY c on p.CATEGORY_ID=c.CATEGORY_ID  left join ORDER_POSITION o  on p.PRODUCT_ID=o.PRODUCT_ID group by c.CATEGORY_NAME where o.ORDER_POSITION is null
+
+select c.CATEGORY_NAME, group_concat(distinct p.PRODUCT_NAME) from PRODUCT p join CATEGORY c on p.CATEGORY_ID=c.CATEGORY_ID  left join ORDER_POSITION o  on p.PRODUCT_ID=o.PRODUCT_ID where o.ORDER_POSITION is null group by c.CATEGORY_NAME LIMIT 0, 1000
+
+select c.CATEGORY_NAME, group_concat(distinct p.PRODUCT_NAME) from PRODUCT p join CATEGORY c on p.CATEGORY_ID=c.CATEGORY_ID  left join ORDER_POSITION o  on p.PRODUCT_ID=o.PRODUCT_ID where p.PRODUCT_ID is null group by c.CATEGORY_NAME LIMIT 0, 1000
+
+select c.CATEGORY_NAME, group_concat(distinct p.PRODUCT_NAME) from PRODUCT p join CATEGORY c on p.CATEGORY_ID=c.CATEGORY_ID  left join ORDER_POSITION o  on p.PRODUCT_ID=o.PRODUCT_ID where p.PRODUCT_ID is not null group by c.CATEGORY_NAME LIMIT 0, 1000
+
+select c.CATEGORY_NAME, group_concat(distinct p.PRODUCT_NAME) from PRODUCT p join CATEGORY c on p.CATEGORY_ID=c.CATEGORY_ID  right join ORDER_POSITION o  on p.PRODUCT_ID=o.PRODUCT_ID where p.PRODUCT_ID is null group by c.CATEGORY_NAME LIMIT 0, 1000
+
+select c.CATEGORY_NAME, group_concat(distinct p.PRODUCT_NAME) from PRODUCT p join CATEGORY c on p.CATEGORY_ID=c.CATEGORY_ID  left join ORDER_POSITION o  on p.PRODUCT_ID=o.PRODUCT_ID where p.PRODUCT_ID is null group by c.CATEGORY_NAME LIMIT 0, 1000
+
+select c.CATEGORY_NAME, group_concat(distinct p.PRODUCT_NAME) from PRODUCT p join CATEGORY c on p.CATEGORY_ID=c.CATEGORY_ID  left join ORDER_POSITION o  on p.PRODUCT_ID=o.PRODUCT_ID where p.PRODUCT_ID is not null group by c.CATEGORY_NAME LIMIT 0, 1000
+
+select c.CATEGORY_NAME, group_concat(distinct p.PRODUCT_NAME) from PRODUCT p join CATEGORY c on p.CATEGORY_ID=c.CATEGORY_ID  right join ORDER_POSITION o  on p.PRODUCT_ID=o.PRODUCT_ID where p.PRODUCT_ID is not null group by c.CATEGORY_NAME LIMIT 0, 1000
+
+select c.CATEGORY_NAME, group_concat(distinct p.PRODUCT_NAME) from PRODUCT p join CATEGORY c on p.CATEGORY_ID=c.CATEGORY_ID  right join ORDER_POSITION o  on p.PRODUCT_ID=o.PRODUCT_ID where p.PRODUCT_ID is null group by c.CATEGORY_NAME LIMIT 0, 1000
+
+select * from ORDER_STATUS LIMIT 0, 1000
+
+select o.ORDER_ID as nr_zamowienia , CASE WHEN status_zamowienia IN (3, 4, 7, 10) THEN 'Zakończone'         ELSE 'Inny'     END AS status_opis  from `ORDER` o join ORDER_STATUS st on o.ORDER_STATUS=st.ORDER_STATUS LIMIT 0, 1000
+
+select o.ORDER_ID as nr_zamowienia , CASE WHEN o.ORDER_STATUS IN (3, 4, 7, 10) THEN 'Zakończone'         ELSE 'Inny'     END AS status_opis  from `ORDER` o join ORDER_STATUS st on o.ORDER_STATUS=st.ORDER_STATUS LIMIT 0, 1000
+
+select o.ORDER_ID as nr_zamowienia , CASE WHEN o.ORDER_STATUS IN (3, 4, 7, 10) THEN 'Zakończone'         ELSE 'Inny'     END AS status_opis  from `ORDER` o join ORDER_STATUS st on o.ORDER_STATUS=st.ORDER_STATUS LIMIT 0, 1000
+
+select o.ORDER_ID as nr_zamowienia , CASE WHEN o.ORDER_STATUS IN (3, 4, 7, 10) THEN 'Zakończone'         ELSE 'Inny'     END AS status_opis  from `ORDER` o LIMIT 0, 1000
+
+select * from Client c left join `ORDER` o on c.CLIENT_ID=o.CLIIENT_ID LIMIT 0, 1000
+
+select * from Client c left join `ORDER` o on c.CLIENT_ID=o.CLIENT_ID LIMIT 0, 1000
+
+select * from Client c left join `ORDER` o on c.CLIENT_ID=o.CLIENT_ID where o.client_id is null LIMIT 0, 1000
+
+select * from Client LIMIT 0, 1000
+
+select * from Client c left join `ORDER` o on c.CLIENT_ID=o.CLIENT_ID where o.client_id is null LIMIT 0, 1000
+
+select * from Client c left join `ORDER` o on c.CLIENT_ID=o.CLIENT_ID where o.client_id is null LIMIT 0, 1000
+
+select * from Client c left join `ORDER` o on c.CLIENT_ID=o.CLIENT_ID LIMIT 0, 1000
+
+select * from Client c left join `ORDER` o on c.CLIENT_ID=o.CLIENT_ID  select * from Client c where o.CLIENT_ID not in (select * from `ORDER` as o)
+
+select * from Client c where o.CLIENT_ID in (select o.CLIENT_ID from `ORDER` o) LIMIT 0, 1000
+
+select * from Client c left join `ORDER` o on c.CLIENT_ID=o.CLIENT_ID where o.client_id is null LIMIT 0, 1000
+
+select * from Client c left join `ORDER` o on c.CLIENT_ID=o.CLIENT_ID LIMIT 0, 1000
+
+select * from Client c where o.CLIENT_ID not in (select * from `ORDER` o) LIMIT 0, 1000
+
+select * from Client c left join `ORDER` o on c.CLIENT_ID=o.CLIENT_ID where o.client_id is null LIMIT 0, 1000
+
+select * from Client c left join `ORDER` o on c.CLIENT_ID=o.CLIENT_ID LIMIT 0, 1000
+
+select * from Client c where c.CLIENT_ID not in (select * from `ORDER` o) LIMIT 0, 1000
+
+select * from Client c left join `ORDER` o on c.CLIENT_ID=o.CLIENT_ID where o.client_id is null LIMIT 0, 1000
+
+select * from Client c left join `ORDER` o on c.CLIENT_ID=o.CLIENT_ID LIMIT 0, 1000
+
+select * from Client c where o.CLIENT_ID in (select * from `ORDER` o) LIMIT 0, 1000
+
+select * from Client c left join `ORDER` o on c.CLIENT_ID=o.CLIENT_ID where o.client_id is null LIMIT 0, 1000
+
+select * from Client c left join `ORDER` o on c.CLIENT_ID=o.CLIENT_ID LIMIT 0, 1000
+
+select * from Client c where o.CLIENT_ID not in (select * from `ORDER` o) LIMIT 0, 1000
+
+SELECT * FROM Client WHERE NOT IN (     SELECT CLIENT_ID     FROM `ORDER`      WHERE CLIENT_ID IS NOT NULL )
+
+select * from INVENTORY i right join UNIT_OF_MEASUREMENT u on i.UNIT_ID=u.UNIT_ID LIMIT 0, 1000
+
+select * from INVENTORY i right join UNIT_OF_MEASUREMENT u on i.UNIT_ID=u.UNIT_ID where i.UNIT_ID is null LIMIT 0, 1000
+
+select u.UNIT_ID,u.UNIT_NAME from INVENTORY i right join UNIT_OF_MEASUREMENT u on i.UNIT_ID=u.UNIT_ID where i.UNIT_ID is null LIMIT 0, 1000
+
+select pr.PRODUCT_NAME,avg(pr.PURCHASE_PRICE), avg(o.SELL_PRICE) from PRODUCT pr join ORDER_POSITION o on pr.PRODUCT_ID=o.PRODUCT_ID LIMIT 0, 1000
+
+select pr.PRODUCT_NAME,avg(pr.PURCHASE_PRICE), avg(o.SELL_PRICE) from PRODUCT pr join ORDER_POSITION o on pr.PRODUCT_ID=o.PRODUCT_ID group by pr.PRODUCT_NAME LIMIT 0, 1000
+
+select pr.PRODUCT_NAME,avg(pr.PURCHASE_PRICE), avg(o.SELL_PRICE) from PRODUCT pr join ORDER_POSITION o on pr.PRODUCT_ID=o.PRODUCT_ID group by pr.PRODUCT LIMIT 0, 1000
+
+select pr.PRODUCT_NAME,avg(pr.PURCHASE_PRICE), avg(o.SELL_PRICE) from PRODUCT pr join ORDER_POSITION o on pr.PRODUCT_ID=o.PRODUCT_ID group by pr.PRODUCT LIMIT 0, 1000
+
+select pr.PRODUCT_NAME,avg(pr.PURCHASE_PRICE), avg(o.SELL_PRICE) from PRODUCT pr join ORDER_POSITION o on pr.PRODUCT_ID=o.PRODUCT_ID group by pr.PRODUCT_NAME LIMIT 0, 1000
+
+select pr.PRODUCT_NAME,avg(pr.PURCHASE_PRICE) as cena_kupna, avg(o.SELL_PRICE) as cena_sprzedazy, cena_kupna-cena_sprzedazy as roznica, from PRODUCT pr join ORDER_POSITION o on pr.PRODUCT_ID=o.PRODUCT_ID group by pr.PRODUCT_NAME
+
+select pr.PRODUCT_NAME,avg(pr.PURCHASE_PRICE) as cena_kupna, avg(o.SELL_PRICE) as cena_sprzedazy, (cena_kupna-cena_sprzedazy) as roznica from PRODUCT pr join ORDER_POSITION o on pr.PRODUCT_ID=o.PRODUCT_ID group by pr.PRODUCT_NAME LIMIT 0, 1000
+
+select pr.PRODUCT_NAME,avg(pr.PURCHASE_PRICE) as cena_kupna, avg(o.SELL_PRICE) as cena_sprzedazy, cena_kupna-cena_sprzedazy as roznica from PRODUCT pr join ORDER_POSITION o on pr.PRODUCT_ID=o.PRODUCT_ID group by pr.PRODUCT_NAME LIMIT 0, 1000
+
+select pr.PRODUCT_NAME,avg(o.SELL_PRICE)-avg(pr.PURCHASE_PRICE) as roznica from PRODUCT pr join ORDER_POSITION o on pr.PRODUCT_ID=o.PRODUCT_ID group by pr.PRODUCT_NAME LIMIT 0, 1000
+
+select distinct d.DEPARTMENT_NAME from DEPARTMENT d join EMPLOYEE e on d.DEPARTMENT_ID=e.DEPARTMENT_ID join `ORDER` o on e.EMPLOYEE_NAME=o.EMPLOYEE_ID LIMIT 0, 1000
+
+select * from `ORDER` LIMIT 0, 1000
+
+select distinct d.DEPARTMENT_NAME from DEPARTMENT d join EMPLOYEE e on d.DEPARTMENT_ID=e.DEPARTMENT_ID join `ORDER` o on e.EMPLOYEE_NAME=o.EMPLOYEE_ID LIMIT 0, 1000
+
+select d.DEPARTMENT_NAME, sum(op.SELL_PRICE) from DEPARTMENT d  join EMPLOYEE e on d.DEPARTMENT_ID=e.DEPARTMENT_ID  join `ORDER` o on e.EMPLOYEE_NAME=o.EMPLOYEE_ID  join ORDER_POSITION op on o.ORDER_id=op.ORDER_ID  group by DEPARTMENT_ID LIMIT 0, 1000
+
+select distinct d.DEPARTMENT_NAME from DEPARTMENT d join EMPLOYEE e on d.DEPARTMENT_ID=e.DEPARTMENT_ID join `ORDER` o on e.EMPLOYEE_NAME=o.EMPLOYEE_ID LIMIT 0, 1000
+
+select d.DEPARTMENT_NAME, sum(op.SELL_PRICE) as przychod from DEPARTMENT d  join EMPLOYEE e on d.DEPARTMENT_ID=e.DEPARTMENT_ID  join `ORDER` o on e.EMPLOYEE_NAME=o.EMPLOYEE_ID  join ORDER_POSITION op on o.ORDER_id=op.ORDER_ID  group by DEPARTMENT_ID LIMIT 0, 1000
+
+select d.DEPARTMENT_NAME, sum(op.SELL_PRICE) as przychod from DEPARTMENT d  join EMPLOYEE e on d.DEPARTMENT_ID=e.DEPARTMENT_ID  join `ORDER` o on e.EMPLOYEE_NAME=o.EMPLOYEE_ID  join ORDER_POSITION op on o.ORDER_id=op.ORDER_ID  group by DEPARTMENT_ID LIMIT 0, 1000
+
+select distinct d.DEPARTMENT_NAME from DEPARTMENT d join EMPLOYEE e on d.DEPARTMENT_ID=e.DEPARTMENT_ID join `ORDER` o on e.EMPLOYEE_NAME=o.EMPLOYEE_ID LIMIT 0, 1000
+
+select d.DEPARTMENT_NAME, sum(op.SELL_PRICE) as przychod from DEPARTMENT d  join EMPLOYEE e on d.DEPARTMENT_ID=e.DEPARTMENT_ID  join `ORDER` o on e.EMPLOYEE_NAME=o.EMPLOYEE_ID  join ORDER_POSITION op on o.ORDER_id=op.ORDER_ID  group by d.DEPARTMENT_ID LIMIT 0, 1000
+
+select distinct d.DEPARTMENT_NAME from DEPARTMENT d join EMPLOYEE e on d.DEPARTMENT_ID=e.DEPARTMENT_ID join `ORDER` o on e.EMPLOYEE_NAME=o.EMPLOYEE_ID LIMIT 0, 1000
+
+select d.DEPARTMENT_NAME, st.STATUS_NAME, sum(op.SELL_PRICE) as przychod from DEPARTMENT d  join EMPLOYEE e on d.DEPARTMENT_ID=e.DEPARTMENT_ID  join `ORDER` o on e.EMPLOYEE_NAME=o.EMPLOYEE_ID  join ORDER_POSITION op on o.ORDER_id=op.ORDER_ID  join ORDER_STATUS st on o.ORDER_STATUS=st.STATUS_ID LIMIT 0, 1000
+
+select distinct d.DEPARTMENT_NAME from DEPARTMENT d join EMPLOYEE e on d.DEPARTMENT_ID=e.DEPARTMENT_ID join `ORDER` o on e.EMPLOYEE_NAME=o.EMPLOYEE_ID LIMIT 0, 1000
+
+select d.DEPARTMENT_NAME, sum(op.SELL_PRICE) as przychod from DEPARTMENT d  join EMPLOYEE e on d.DEPARTMENT_ID=e.DEPARTMENT_ID  join `ORDER` o on e.EMPLOYEE_NAME=o.EMPLOYEE_ID  join ORDER_POSITION op on o.ORDER_id=op.ORDER_ID  join ORDER_STATUS st on o.ORDER_STATUS=st.STATUS_ID LIMIT 0, 1000
+
+select distinct d.DEPARTMENT_NAME from DEPARTMENT d join EMPLOYEE e on d.DEPARTMENT_ID=e.DEPARTMENT_ID join `ORDER` o on e.EMPLOYEE_NAME=o.EMPLOYEE_ID LIMIT 0, 1000
+
+select d.DEPARTMENT_NAME, sum(op.SELL_PRICE) as przychod from DEPARTMENT d  join EMPLOYEE e on d.DEPARTMENT_ID=e.DEPARTMENT_ID  join `ORDER` o on e.EMPLOYEE_NAME=o.EMPLOYEE_ID  join ORDER_POSITION op on o.ORDER_id=op.ORDER_ID  join ORDER_STATUS st on o.ORDER_STATUS=st.STATUS_ID LIMIT 0, 1000
+
+select distinct d.DEPARTMENT_NAME from DEPARTMENT d join EMPLOYEE e on d.DEPARTMENT_ID=e.DEPARTMENT_ID join `ORDER` o on e.EMPLOYEE_NAME=o.EMPLOYEE_ID LIMIT 0, 1000
+
+select d.DEPARTMENT_NAME, sum(op.SELL_PRICE) as przychod from DEPARTMENT d  join EMPLOYEE e on d.DEPARTMENT_ID=e.DEPARTMENT_ID  join `ORDER` o on e.EMPLOYEE_NAME=o.EMPLOYEE_ID  join ORDER_POSITION op on o.ORDER_id=op.ORDER_ID  join ORDER_STATUS st on o.ORDER_STATUS=st.STATUS_ID  group by d.DEPARTMENT_ID LIMIT 0, 1000
+
+select distinct d.DEPARTMENT_NAME from DEPARTMENT d join EMPLOYEE e on d.DEPARTMENT_ID=e.DEPARTMENT_ID join `ORDER` o on e.EMPLOYEE_NAME=o.EMPLOYEE_ID LIMIT 0, 1000
+
+select d.DEPARTMENT_NAME, st.STATUS_NAME, sum(op.SELL_PRICE) as przychod from DEPARTMENT d  join EMPLOYEE e on d.DEPARTMENT_ID=e.DEPARTMENT_ID  join `ORDER` o on e.EMPLOYEE_NAME=o.EMPLOYEE_ID  join ORDER_POSITION op on o.ORDER_id=op.ORDER_ID  join ORDER_STATUS st on o.ORDER_STATUS=st.STATUS_ID  group by d.DEPARTMENT_ID LIMIT 0, 1000
+
+select distinct d.DEPARTMENT_NAME from DEPARTMENT d join EMPLOYEE e on d.DEPARTMENT_ID=e.DEPARTMENT_ID join `ORDER` o on e.EMPLOYEE_NAME=o.EMPLOYEE_ID LIMIT 0, 1000
+
+select d.DEPARTMENT_NAME, st.STATUS_NAME, sum(op.SELL_PRICE) as przychod from DEPARTMENT d  join EMPLOYEE e on d.DEPARTMENT_ID=e.DEPARTMENT_ID  join `ORDER` o on e.EMPLOYEE_NAME=o.EMPLOYEE_ID  join ORDER_POSITION op on o.ORDER_id=op.ORDER_ID  join ORDER_STATUS st on o.ORDER_STATUS=st.STATUS_ID  group by d.DEPARTMENT_ID,st.STATUS_NAME LIMIT 0, 1000
+
+select concat(PRODUCT_NAME,' ',`DESCRIPTION`) from PRODUCT LIMIT 0, 1000
+
+select concat(PRODUCT_NAME,' ',`DESCRIPTION`) as nazwa_OPIS from PRODUCT LIMIT 0, 1000
+
+select concat(PRODUCT_NAME,' (',`DESCRIPTION`,')') as nazwa_OPIS from PRODUCT LIMIT 0, 1000
+
+select concat_ws(',',*) from PRODUCT
+
+select concat_ws(',',*) from PRODUCT
+
+select concat(PRODUCT_NAME,' (',`DESCRIPTION`,')') as nazwa_OPIS from PRODUCT LIMIT 0, 1000
+
+select concat_ws(',',PRODUCT_ID,CATEGORY_ID,PRODUCT_NAME,PURCHASE_PRICE,`DESCRIPTION`) from PRODUCT LIMIT 0, 1000
+
+select d.DEPARTMENT_NAME, group_concat(e.EMPLOYEE_NAME) group by d.DEPARTMENT_NAME
+
+select d.DEPARTMENT_NAME, group_concat(e.EMPLOYEE_NAME) from DEPARTMENT d join EMPLOYEE e on d.DEPARTMENT_ID=e.DEPARTMENT_ID group by d.DEPARTMENT_NAME LIMIT 0, 1000
+
+select d.DEPARTMENT_NAME, group_concat(concat(e.FIRST_NAME,' ',e.LAST_NAME)) from DEPARTMENT d join EMPLOYEE e on d.DEPARTMENT_ID=e.DEPARTMENT_ID group by d.DEPARTMENT_NAME LIMIT 0, 1000
+
+select c.CATEGORY_NAME, group_concat(p.PRODUCT_NAME) from PRODUCT p join CATEGORY c on p.CATEGORY_ID=c.CATEGORY_ID  left join ORDER_POSITION o  on p.PRODUCT_ID=o.PRODUCT_ID group by c.CATEGORY_NAME LIMIT 0, 1000
+
+select c.CATEGORY_NAME, group_concat(distinct p.PRODUCT_NAME) from PRODUCT p join CATEGORY c on p.CATEGORY_ID=c.CATEGORY_ID  left join ORDER_POSITION o  on p.PRODUCT_ID=o.PRODUCT_ID group by c.CATEGORY_NAME LIMIT 0, 1000
+
+select c.CATEGORY_NAME, group_concat(distinct p.PRODUCT_NAME) from PRODUCT p join CATEGORY c on p.CATEGORY_ID=c.CATEGORY_ID  left join ORDER_POSITION o  on p.PRODUCT_ID=o.PRODUCT_ID group by c.CATEGORY_NAME where o.ORDER_POSITION is null
+
+select c.CATEGORY_NAME, group_concat(distinct p.PRODUCT_NAME) from PRODUCT p join CATEGORY c on p.CATEGORY_ID=c.CATEGORY_ID  left join ORDER_POSITION o  on p.PRODUCT_ID=o.PRODUCT_ID where o.ORDER_POSITION is null group by c.CATEGORY_NAME LIMIT 0, 1000
+
+select c.CATEGORY_NAME, group_concat(distinct p.PRODUCT_NAME) from PRODUCT p join CATEGORY c on p.CATEGORY_ID=c.CATEGORY_ID  left join ORDER_POSITION o  on p.PRODUCT_ID=o.PRODUCT_ID where p.PRODUCT_ID is null group by c.CATEGORY_NAME LIMIT 0, 1000
+
+select c.CATEGORY_NAME, group_concat(distinct p.PRODUCT_NAME) from PRODUCT p join CATEGORY c on p.CATEGORY_ID=c.CATEGORY_ID  left join ORDER_POSITION o  on p.PRODUCT_ID=o.PRODUCT_ID where p.PRODUCT_ID is not null group by c.CATEGORY_NAME LIMIT 0, 1000
+
+select c.CATEGORY_NAME, group_concat(distinct p.PRODUCT_NAME) from PRODUCT p join CATEGORY c on p.CATEGORY_ID=c.CATEGORY_ID  right join ORDER_POSITION o  on p.PRODUCT_ID=o.PRODUCT_ID where p.PRODUCT_ID is null group by c.CATEGORY_NAME LIMIT 0, 1000
+
+select c.CATEGORY_NAME, group_concat(distinct p.PRODUCT_NAME) from PRODUCT p join CATEGORY c on p.CATEGORY_ID=c.CATEGORY_ID  left join ORDER_POSITION o  on p.PRODUCT_ID=o.PRODUCT_ID where p.PRODUCT_ID is null group by c.CATEGORY_NAME LIMIT 0, 1000
+
+select c.CATEGORY_NAME, group_concat(distinct p.PRODUCT_NAME) from PRODUCT p join CATEGORY c on p.CATEGORY_ID=c.CATEGORY_ID  left join ORDER_POSITION o  on p.PRODUCT_ID=o.PRODUCT_ID where p.PRODUCT_ID is not null group by c.CATEGORY_NAME LIMIT 0, 1000
+
+select c.CATEGORY_NAME, group_concat(distinct p.PRODUCT_NAME) from PRODUCT p join CATEGORY c on p.CATEGORY_ID=c.CATEGORY_ID  right join ORDER_POSITION o  on p.PRODUCT_ID=o.PRODUCT_ID where p.PRODUCT_ID is not null group by c.CATEGORY_NAME LIMIT 0, 1000
+
+select c.CATEGORY_NAME, group_concat(distinct p.PRODUCT_NAME) from PRODUCT p join CATEGORY c on p.CATEGORY_ID=c.CATEGORY_ID  right join ORDER_POSITION o  on p.PRODUCT_ID=o.PRODUCT_ID where p.PRODUCT_ID is null group by c.CATEGORY_NAME LIMIT 0, 1000
+
+select * from ORDER_STATUS LIMIT 0, 1000
+
+select o.ORDER_ID as nr_zamowienia , CASE WHEN status_zamowienia IN (3, 4, 7, 10) THEN 'Zakończone'         ELSE 'Inny'     END AS status_opis  from `ORDER` o join ORDER_STATUS st on o.ORDER_STATUS=st.ORDER_STATUS LIMIT 0, 1000
+
+select o.ORDER_ID as nr_zamowienia , CASE WHEN o.ORDER_STATUS IN (3, 4, 7, 10) THEN 'Zakończone'         ELSE 'Inny'     END AS status_opis  from `ORDER` o join ORDER_STATUS st on o.ORDER_STATUS=st.ORDER_STATUS LIMIT 0, 1000
+
+select o.ORDER_ID as nr_zamowienia , CASE WHEN o.ORDER_STATUS IN (3, 4, 7, 10) THEN 'Zakończone'         ELSE 'Inny'     END AS status_opis  from `ORDER` o join ORDER_STATUS st on o.ORDER_STATUS=st.ORDER_STATUS LIMIT 0, 1000
+
+select o.ORDER_ID as nr_zamowienia , CASE WHEN o.ORDER_STATUS IN (3, 4, 7, 10) THEN 'Zakończone'         ELSE 'Inny'     END AS status_opis  from `ORDER` o LIMIT 0, 1000
+
+select p.PRODUCT_NAME, CASE WHEN i.INVENTORY_AMOUNT=0 then 'BRAK' when 10>i.INVENTORY_AMOUNT>0 then 'mala ilosc' when 30>i.INVENTORY_AMOUNT>9 then "SREDNIA ILOSC"  when i.INVENTORY_AMOUNT>30 then "DUZA ILOSC" END AS STAN from PRODUCT p join INVENTORY i on p.PRODUCT_ID=i.PRODUCT_ID LIMIT 0, 1000
+
+select p.PRODUCT_NAME, CASE WHEN i.AMOUNT=0 then 'BRAK' when 10>i.AMOUNT>0 then 'mala ilosc' when 30>i.AMOUNT>9 then "SREDNIA ILOSC"  when i.AMOUNT>30 then "DUZA ILOSC" END AS STAN from PRODUCT p join INVENTORY i on p.PRODUCT_ID=i.PRODUCT_ID LIMIT 0, 1000
+
